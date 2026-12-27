@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My skincare routine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--card:#fff;--ink:#24202f;--mute:#5d596b;--line:#d5ddd9;--am:#ffe9b0;--pm:#2f2a55;--pmink:#f1efff}
+@media (prefers-color-scheme:dark){:root{--bg:#17151f;--card:#211e2c;--ink:#eeecf5;--mute:#b4b0c4;--line:#39354a;--am:#4d3f17;--pm:#3b3570}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 18px 60px}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.05;margin:0 0 8px}
+h2{margin:48px 0 12px;font-size:1.6rem}
+h3{margin:0 0 4px;font-size:1.1rem}
+p{margin:6px 0}
+.mute{color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:24px 0 10px}
+button{font:inherit;padding:10px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,summary:focus-visible{outline:3px solid #8a7be0}
+.sky{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-radius:20px;overflow:hidden}
+.sky div{padding:22px;min-height:170px}
+.am{background:var(--am)}.pm{background:var(--pm);color:var(--pmink)}
+ol{padding-left:1.2em;margin:8px 0}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>My skincare routine</h1>
+<p class="mute">For combination skin: control acne, fade marks, even out tone and smooth texture.</p>
+
+<div class="days" id="days" aria-label="Choose a day"></div>
+<div class="sky" aria-live="polite">
+<div class="am"><h3>☀️ <span id="d"></span> morning</h3><ol id="am"></ol></div>
+<div class="pm"><h3>🌙 <span id="nt"></span></h3><ol id="pm"></ol></div>
+</div>
+<noscript><p>Turn on JavaScript to see each day’s steps.</p></noscript>
+
+<h2>The week at a glance</h2>
+<div class="scroll"><table><thead><tr><th>Day</th><th>Morning</th><th>Night</th></tr></thead><tbody id="week"></tbody></table></div>
+
+<h2>How to use each product</h2>
+<details><summary>Cleansers</summary><p>The Derma Co 2% Sali-Cinamide Face Wash: 3–5 mornings a week, depending on oiliness. On other mornings use a gentle cleanser, or just water if your skin is comfortable.</p><p>Kojic acid face wash: Wednesday and Sunday nights only at first. It’s optional. Stop if it causes dryness or irritation.</p></details>
+<details><summary>Minimalist 10% Niacinamide + Zinc</summary><p>Use 2–3 drops. Start every other morning, then go daily if your skin tolerates it. Helps with oiliness, marks and uneven tone.</p></details>
+<details><summary>The True Therapy 10% Azelaic Acid</summary><p>For acne, post-acne marks and uneven tone. It can be layered with niacinamide. If that irritates or pills, alternate them.</p></details>
+<details><summary>Retinal cream</summary><p>Monday and Thursday. Apply moisturiser, then a pea-sized amount of retinal for the whole face, then moisturiser again. Avoid eyelids, nose corners and lips. Increase only if there’s no irritation.</p><p>Don’t use retinoids if you’re pregnant, trying to conceive or breastfeeding, unless your doctor says otherwise.</p></details>
+<details><summary>Retinol eye cream</summary><p>Once or twice a week. Dab a tiny amount on the orbital bone, not the eyelids or near the lash line. Not on retinal nights at first.</p></details>
+<details><summary>Moisturiser and sunscreen</summary><p>Use a light gel-cream, with a little extra on dry areas. Wear broad-spectrum SPF 50, preferably PA++++, every morning, even indoors near windows. Reapply every 2 hours outdoors.</p></details>
+
+<h2>Keep it simple</h2>
+<p>You don’t need more actives. If your skin stings, peels or stays red, pause the active products, stick to gentle cleanser, moisturiser and sunscreen, and see a dermatologist if it doesn’t settle. Patch test anything new.</p>
+</main>
+<script>
+const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const week=[['b','r'],['n','a'],['n','k'],['b','r'],['n','f'],['n','e'],['n','k']];
+const am={n:'Niacinamide',b:'Niacinamide + Azelaic'};
+const pm={r:['Retinal night','Retinal',['Gentle cleanser','Thin layer of moisturiser','Retinal cream','Moisturiser']],
+a:['Azelaic acid night','Azelaic acid',['Gentle cleanser','Azelaic acid','Moisturiser']],
+e:['Azelaic acid night','Azelaic acid + eye cream',['Gentle cleanser','Azelaic acid','Moisturiser','Retinol eye cream']],
+k:['Pigmentation night','Kojic face wash + moisturiser',['Kojic acid face wash','Moisturiser']],
+f:['Recovery night','Recovery + eye cream',['Gentle cleanser','Moisturiser','Retinol eye cream']]};
+const $=id=>document.getElementById(id);
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+function show(i){
+  const [m,n]=week[i];
+  $('d').textContent=names[i];
+  $('nt').textContent=pm[n][0];
+  $('am').innerHTML=li(['Cleanser','Niacinamide',...(m==='b'?['Azelaic acid']:[]),'Moisturiser','Sunscreen SPF 50']);
+  $('pm').innerHTML=li(pm[n][2]);
+  [...$('days').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+names.forEach((d,i)=>{
+  const b=document.createElement('button');
+  b.textContent=d.slice(0,3);
+  b.onclick=()=>show(i);
+  $('days').append(b);
+  $('week').insertAdjacentHTML('beforeend',`<tr><th>${d}</th><td>${am[week[i][0]]}</td><td>${pm[week[i][1]][1]}</td></tr>`);
+});
+show((new Date().getDay()+6)%7);
+</script>
+</body>
+</html>
